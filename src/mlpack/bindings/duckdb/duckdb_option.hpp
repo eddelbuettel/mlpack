@@ -15,6 +15,9 @@
 #include <mlpack/core/util/param_data.hpp>
 #include "get_param.hpp"
 #include "default_param.hpp"
+#include "print_input_processing.hpp"
+#include "print_output_processing.hpp"
+#include "print_serialize_output_util.hpp"
 
 namespace mlpack {
 namespace bindings {
@@ -64,6 +67,10 @@ class DuckDBOption
 
     // This is needed for the Markdown binding output.
     IO::AddFunction(data.tname, "DefaultParam", &DefaultParam<T>);
+
+    IO::AddFunction(data.tname, "PrintInputProcessing", &PrintInputProcessing<T>);
+    IO::AddFunction(data.tname, "PrintOutputProcessing", &PrintOutputProcessing<T>);
+    IO::AddFunction(data.tname, "PrintSerializeOutputUtil", &PrintSerializeOutputUtil<T>);
 
     // Add the ParamData object.
     IO::AddParameter(bindingName, std::move(data));
