@@ -150,7 +150,8 @@ void PrintDuckDB(const string& bindingName,
   for (const std::string& paramName : inputOptions)
   {
     ParamData& d = parameters.at(paramName);
-    p.functionMap[d.tname]["PrintInputProcessing"](d, NULL, NULL);
+    if (EndsWith(camelName, "Train") || d.name != "verbose")
+      p.functionMap[d.tname]["PrintInputProcessing"](d, NULL, NULL);
   }
   cout << endl;
 
