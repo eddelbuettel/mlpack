@@ -144,6 +144,9 @@ add_r_binding(logistic_regression logistic_regression "include")
 add_r_binding(logistic_regression logistic_regression_train "skip")
 add_r_binding(logistic_regression logistic_regression_classify "skip")
 add_r_binding(logistic_regression logistic_regression_probabilities "skip")
+add_duckdb_binding(logistic_regression logistic_regression_train)
+add_duckdb_binding(logistic_regression logistic_regression_classify)
+add_duckdb_binding(logistic_regression logistic_regression_probabilities)
 add_markdown_docs(logistic_regression logistic_regression
   "cli;python;julia;go;r" "python;r;julia")
 #

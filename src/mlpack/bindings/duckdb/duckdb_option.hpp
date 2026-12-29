@@ -14,6 +14,7 @@
 
 #include <mlpack/core/util/param_data.hpp>
 #include "get_param.hpp"
+#include "get_printable_param.hpp"
 #include "default_param.hpp"
 #include "print_input_processing.hpp"
 #include "print_output_processing.hpp"
@@ -63,6 +64,7 @@ class DuckDBOption
     // that behave differently for an individual option type, you would add them
     // here.
     IO::AddFunction(data.tname, "GetParam", &GetParam<T>);
+    IO::AddFunction(data.tname, "GetPrintableParam", &GetPrintableParam<T>);
 
     // This is needed for the Markdown binding output.
     IO::AddFunction(data.tname, "DefaultParam", &DefaultParam<T>);
