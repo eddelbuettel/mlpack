@@ -129,12 +129,9 @@ void PrintDuckDB(const string& bindingName,
   cout << "  }" << endl;
   cout << endl;
 
-  if (EndsWith(camelName, "Train"))
-  {
-    cout << "  // Access parameters from corresponding table" << endl;
-    cout << "  std::map<std::string, std::string> params = "
-      "get_parameters(context, resdata.parameters);" << endl << endl;
-  }
+  cout << "  // Access parameters from corresponding table" << endl;
+  cout << "  std::map<std::string, std::string> params = "
+    "get_parameters(context, resdata.parameters);" << endl << endl;
 
   cout << "  // Create an empty parameters object that we will fill..." << endl;
   cout << "  mlpack::util::Params p(mlpack::IO::Parameters(\"" << bindingName << "\"));" << endl;
@@ -150,8 +147,7 @@ void PrintDuckDB(const string& bindingName,
   for (const std::string& paramName : inputOptions)
   {
     ParamData& d = parameters.at(paramName);
-    if (EndsWith(camelName, "Train"))
-      p.functionMap[d.tname]["PrintInputProcessing"](d, NULL, NULL);
+    p.functionMap[d.tname]["PrintInputProcessing"](d, NULL, NULL);
   }
   cout << endl;
 

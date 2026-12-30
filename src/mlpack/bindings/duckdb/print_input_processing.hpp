@@ -76,18 +76,21 @@ void PrintInputProcessing(
     const std::enable_if_t<arma::is_arma_type<T>::value>* = 0,
     const std::enable_if_t<std::is_same_v<T, arma::Row<size_t>>>* = 0)
 {
-  std::cout << "  // Row<size_t>, required: " << d.name << std::endl;
-  std::cout << "  // Dependent variable i.e. '" << d.name << "'" << std::endl;
-  std::cout << "  // double here because of macos arm64 linker for duckdb." << std::endl;
-  std::cout << "  arma::Row<double> vecdbl = "
-    "get_armadillo_row<double>(context, resdata.labels);" << std::endl;
-  std::cout << "  arma::Row<size_t> vec = "
-    "arma::conv_to<arma::Row<size_t>>::from(vecdbl);" << std::endl;
-  std::cout << "  if (arma::min(vec) != 0)" << std::endl;
-  std::cout << "    vec = vec - 1;" << std::endl;
-  std::cout << "  p.Get<arma::Row<size_t>>(\"" << d.name << "\") = vec;" << std::endl;
-  std::cout << "  p.SetPassed(\"" << d.name << "\");" << std::endl;
-  std::cout << std::endl;
+  if (d.required)   // just in case, there should not be a non-required case
+  {
+    std::cout << "  // Row<size_t>, required: " << d.name << std::endl;
+    std::cout << "  // Dependent variable i.e. '" << d.name << "'" << std::endl;
+    std::cout << "  // double here because of macos arm64 linker for duckdb." << std::endl;
+    std::cout << "  arma::Row<double> vecdbl = "
+      "get_armadillo_row<double>(context, resdata.labels);" << std::endl;
+    std::cout << "  arma::Row<size_t> vec = "
+      "arma::conv_to<arma::Row<size_t>>::from(vecdbl);" << std::endl;
+    std::cout << "  if (arma::min(vec) != 0)" << std::endl;
+    std::cout << "    vec = vec - 1;" << std::endl;
+    std::cout << "  p.Get<arma::Row<size_t>>(\"" << d.name << "\") = vec;" << std::endl;
+    std::cout << "  p.SetPassed(\"" << d.name << "\");" << std::endl;
+    std::cout << std::endl;
+  }
 }
 
 /**
@@ -182,7 +185,7 @@ void PrintInputProcessing(
      *     p.SetPassed("_var_");
      */
     std::cout << "  // " << d.name << std::endl;
-    std::cout << "  std::string jsonmodel = retrieve_model(context, resdata.model); " << std::endl;
+    std::cout << "  std::string jsonmodel = retrieve_model(context, resdata.model);" << std::endl;
     std::cout << "  mlpack::" << d.cppType << " model;" << std::endl;
     std::cout << "  UnserializeObject<mlpack::" << d.cppType << ">(jsonmodel, model);" << std::endl;
     std::cout << "  p.Get<mlpack::" << d.cppType << "*>(\"" << d.name << "\") = &model;" << std::endl;
