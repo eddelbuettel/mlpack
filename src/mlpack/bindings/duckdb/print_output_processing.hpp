@@ -82,6 +82,10 @@ void PrintOutputProcessing(
         std::tuple<DatasetInfo, arma::mat>>>* = 0)
 {
   // TODO, maybe ?
+  // A little no-op code quietens the compiler. We do not have processing for this type.
+  if (d.required) {
+    d.required = false;
+  }
 }
 
 /**

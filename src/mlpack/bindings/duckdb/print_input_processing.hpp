@@ -124,44 +124,25 @@ void PrintInputProcessing(
     const std::enable_if_t<std::is_same_v<T,
         std::tuple<DatasetInfo, arma::mat>>>* = 0)
 {
-  if (!d.required)
+  if (d.required)
   {
     /**
-     * This gives us code like:
-     *
-     *     if (!identical(<param_name>, NA)) {
-     *        <param_name> = to_matrix_with_info(<param_name>)
-     *        SetParam<type>(p, "<param_name>", <param_name>$info,
-     *                       <param_name>$data)
-     *     }
-     */
-    std::cout << "  // matrix with info, not required :" << d.name << std::endl;
-    // MLPACK_COUT_STREAM << "  if (!identical(" << d.name << ", NA)) {"
-    //     << std::endl;
-    // MLPACK_COUT_STREAM << "    " << d.name << " <- to_matrix_with_info("
-    //     << d.name << ")" << std::endl;
-    // MLPACK_COUT_STREAM << "    SetParam" << GetType<T>(d) << "(p, \""
-    //     << d.name << "\", " << d.name << "$info, " << d.name
-    //     << "$data)" << std::endl;
-    // MLPACK_COUT_STREAM << "  }" << std::endl; // Closing brace.
-  }
-  else
-  {
-    /**
-     * This gives us code like:
-     *
-     *     <param_name> = to_matrix_with_info(<param_name>)
-     *     SetParam<type>(p, "<param_name>", <param_name>$info,
-     *                    <param_name>$data)
-     */
+      * We take a shortcut as we (for now) only have the matrix part in SQL
+      * tables, so we add an 'empty' dataset info object declaring no categorical
+      * variables -- for now. The R bindings have an example how to 'count'
+      * categorical info given typeinfo.
+      */
     std::cout << "  // matrix with info, required :" << d.name << std::endl;
-    // MLPACK_COUT_STREAM << "  " << d.name << " <- to_matrix_with_info("
-    //     << d.name << ")" << std::endl;
-    // MLPACK_COUT_STREAM << "  SetParam" << GetType<T>(d) << "(p, \""
-    //     << d.name << "\", " << d.name << "$info, " << d.name
-    //     << "$data)" << std::endl;
+    std::cout << "  // Explanatory variables i.e. '" << d.name << "'" << std::endl;
+    std::cout << "  arma::mat m = "
+      "get_armadillo_matrix_transposed<double>(context, resdata.features);" << std::endl;
+    std::cout << "  DatasetInfo d(m.n_rows);" << std::endl;
+    std::cout << "  std::tuple<DatasetInfo, arma::mat> dm{d, m};" << std::endl;
+    std::cout << "  p.Get<std::tuple<DatasetInfo, arma::mat>>(\"" << d.name <<
+      "\") = dm;" << std::endl;
+    std::cout << "  p.SetPassed(\"" << d.name << "\");" << std::endl;
+    std::cout << std::endl;
   }
-  //MLPACK_COUT_STREAM << std::endl; // Extra line is to clear up the code a bit.
 }
 
 /**
