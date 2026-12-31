@@ -132,6 +132,9 @@ add_r_binding(linear_svm linear_svm "include")
 add_r_binding(linear_svm linear_svm_train "skip")
 add_r_binding(linear_svm linear_svm_classify "skip")
 add_r_binding(linear_svm linear_svm_scores "skip")
+add_duckdb_binding(linear_svm linear_svm_train)
+add_duckdb_binding(linear_svm linear_svm_classify)
+add_duckdb_binding(linear_svm linear_svm_scores)
 add_markdown_docs(linear_svm linear_svm "cli;python;julia;go;r"
     "python;r;julia")
 #

@@ -151,6 +151,7 @@ void PrintDuckDB(const string& bindingName,
         && d.name == "labels"
         && (functionName == "adaboost_train" ||
             functionName == "decision_tree_train" ||
+            functionName == "linear_svm_train" ||
             functionName == "nbc_train"))
     {
       d.required = true;        // override req'd for NBC, Adaboost,...
