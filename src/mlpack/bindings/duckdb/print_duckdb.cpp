@@ -147,6 +147,10 @@ void PrintDuckDB(const string& bindingName,
   for (const std::string& paramName : inputOptions)
   {
     ParamData& d = parameters.at(paramName);
+    if (!d.required && functionName == "nbc_train")
+    {
+      d.required = true;        // override required for NBC
+    }
     p.functionMap[d.tname]["PrintInputProcessing"](d, NULL, NULL);
   }
   cout << endl;
