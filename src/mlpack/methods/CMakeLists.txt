@@ -48,6 +48,8 @@ add_r_binding(bayesian_linear_regression bayesian_linear_regression_train
   "skip")
 add_r_binding(bayesian_linear_regression bayesian_linear_regression_predict
   "skip")
+add_duckdb_binding(bayesian_linear_regression bayesian_linear_regression_train)
+add_duckdb_binding(bayesian_linear_regression bayesian_linear_regression_predict)
 add_markdown_docs(bayesian_linear_regression bayesian_linear_regression
   "cli;python;julia;go;r" "python;r;julia")
 #
