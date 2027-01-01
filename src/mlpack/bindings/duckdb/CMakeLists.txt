@@ -108,7 +108,7 @@ macro (add_duckdb_binding directory name)
   # For each individual binding, we just need to generate the .hpp file and the
   # .cpp file.
 
-  # 1. Generate src/include/mlpack_${name}.hpp using CMake's configure_file(),
+  # 1. Generate src/include/mlpack_binding_${name}.hpp using CMake's configure_file(),
   # which substitutes in the right names into mlpack_method.hpp.in.
   add_custom_target(duckdb_${name}_hpp
       COMMAND ${CMAKE_COMMAND}
@@ -116,7 +116,7 @@ macro (add_duckdb_binding directory name)
           -DPROGRAM_MAIN_FILE=${CMAKE_CURRENT_SOURCE_DIR}/${directory}/${name}_main.cpp
           -DSOURCE_DIR=${CMAKE_SOURCE_DIR}
           -DDUCKDB_HPP_IN=${CMAKE_SOURCE_DIR}/src/mlpack/bindings/duckdb/src/include/mlpack_method.hpp.in
-          -DDUCKDB_HPP_OUT=${CMAKE_BINARY_DIR}/src/mlpack/bindings/duckdb/src/include/mlpack_${name}.hpp
+          -DDUCKDB_HPP_OUT=${CMAKE_BINARY_DIR}/src/mlpack/bindings/duckdb/src/include/mlpack_binding_${name}.hpp
           -P ${CMAKE_SOURCE_DIR}/src/mlpack/bindings/duckdb/ConfigureDuckDBHPP.cmake
       DEPENDS ${CMAKE_SOURCE_DIR}/src/mlpack/bindings/duckdb/src/include/mlpack_method.hpp.in
               ${CMAKE_SOURCE_DIR}/src/mlpack/bindings/duckdb/ConfigureDuckDBHPP.cmake)
@@ -163,7 +163,7 @@ macro (add_duckdb_binding directory name)
   add_custom_command(TARGET generate_duckdb_${name} POST_BUILD
       COMMAND ${CMAKE_COMMAND}
           -DGENERATE_BINDING_PROGRAM=${CMAKE_BINARY_DIR}/src/mlpack/bindings/duckdb/build/bin/generate_duckdb_${name}
-          -DBINDING_OUTPUT_FILE=${CMAKE_BINARY_DIR}/src/mlpack/bindings/duckdb/src/mlpack_${name}.cpp
+          -DBINDING_OUTPUT_FILE=${CMAKE_BINARY_DIR}/src/mlpack/bindings/duckdb/src/mlpack_binding_${name}.cpp
           -P ${CMAKE_SOURCE_DIR}/CMake/GenerateBinding.cmake)
 
   # Add the generate_duckdb_${name} target to the list of targets that are built

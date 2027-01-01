@@ -83,7 +83,7 @@ void PrintDuckDB(const string& bindingName,
     functionName + "_main.cpp\"" << endl;
   // NOTE: technically this is unnecessary, the _main.cpp file above should
   // include everything that it needs.
-  cout << "#include \"mlpack_" << directoryName + ".hpp\"" << endl;
+  cout << "#include \"mlpack_binding_" << functionName + ".hpp\"" << endl;
   cout << endl;
 
   cout << "namespace duckdb {" << endl;
@@ -158,6 +158,7 @@ void PrintDuckDB(const string& bindingName,
         && (functionName == "adaboost_train" ||
             functionName == "decision_tree_train" ||
             functionName == "linear_regression_train" ||
+            functionName == "logistic_regression_train" ||
             functionName == "linear_svm_train" ||
             functionName == "nbc_train"))
     {

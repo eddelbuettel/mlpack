@@ -11,7 +11,7 @@
 
 # Compute an UpperCamelCase version of PROGRAM_NAME (e.g. random_forest_train
 # -> RandomForestTrain) so the generated function name matches the convention
-# used by duckdb-mlpack (Mlpack...TableFunction).
+# used by duckdb-mlpack (MlpackBinding...TableFunction).
 set(PROGRAM_NAME_CAMEL "")
 string(REPLACE "_" ";" _name_parts "${PROGRAM_NAME}")
 foreach(_part ${_name_parts})
