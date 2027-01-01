@@ -42,7 +42,8 @@ void PrintDuckDB(const std::string& bindingName,
 /**
  * Helper function to match the end of a string.
  */
-inline constexpr bool EndsWith(std::string_view str, std::string_view suffix) noexcept {
+inline constexpr bool EndsWith(std::string_view str,
+                               std::string_view suffix) noexcept {
   return str.size() >= suffix.size() &&
     str.substr(str.size() - suffix.size()) == suffix;
 }
@@ -50,8 +51,10 @@ inline constexpr bool EndsWith(std::string_view str, std::string_view suffix) no
 /**
  * Helper function to remove substring at end of a string.
  */
-inline std::string RemoveTrailing(std::string_view str, std::string_view suffix) noexcept {
-  if (str.size() >= suffix.size() && str.substr(str.size() - suffix.size()) == suffix) {
+inline std::string RemoveTrailing(std::string_view str,
+                                  std::string_view suffix) noexcept {
+  if (str.size() >= suffix.size() &&
+      str.substr(str.size() - suffix.size()) == suffix) {
     str.remove_suffix(suffix.size());
   }
   return std::string(str);

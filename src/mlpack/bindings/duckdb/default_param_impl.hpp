@@ -19,7 +19,7 @@ namespace duckdb {
 
 // NOTE: I'm just actually using the Julia implementations here for the sake of
 // demonstration.  Maybe you don't actually need a DefaultParam function in the
-// DuckDB bindings, but, 
+// DuckDB bindings.
 
 /**
  * Return the default value of an option.
@@ -156,7 +156,7 @@ std::string DefaultParamImpl(
   return "nothing";
 }
 
-} // namespace julia
+} // namespace duckdb
 } // namespace bindings
 } // namespace mlpack
 

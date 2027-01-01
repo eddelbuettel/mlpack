@@ -69,15 +69,17 @@ class DuckDBOption
     // This is needed for the Markdown binding output.
     IO::AddFunction(data.tname, "DefaultParam", &DefaultParam<T>);
 
-    IO::AddFunction(data.tname, "PrintInputProcessing", &PrintInputProcessing<T>);
-    IO::AddFunction(data.tname, "PrintOutputProcessing", &PrintOutputProcessing<T>);
+    IO::AddFunction(data.tname, "PrintInputProcessing",
+                    &PrintInputProcessing<T>);
+    IO::AddFunction(data.tname, "PrintOutputProcessing",
+                    &PrintOutputProcessing<T>);
 
     // Add the ParamData object.
     IO::AddParameter(bindingName, std::move(data));
   }
 };
 
-} // namespace julia
+} // namespace duckdb
 } // namespace bindings
 } // namespace mlpack
 

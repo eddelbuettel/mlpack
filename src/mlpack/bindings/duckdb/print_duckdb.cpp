@@ -42,7 +42,8 @@ void PrintDuckDB(const string& bindingName,
   // The canonical CamelCase binding name (e.g. "RandomForestTrain") as
   // computed by CMake from PROGRAM_NAME.  Used to form the table-function
   // name so the generated .cpp matches the generated header.
-  const string tableFunctionName = string("Mlpack") + "Binding" + camelName + "TableFunction";
+  const string tableFunctionName = string("Mlpack") + "Binding" +
+    camelName + "TableFunction";
 
   map<string, ParamData>& parameters = p.Parameters();
   using ParamIter = map<string, ParamData>::iterator;
@@ -78,7 +79,8 @@ void PrintDuckDB(const string& bindingName,
 
   // The first thing in these files seems to be the inclusion of the header.
   cout << "#define BINDING_TYPE BINDING_TYPE_DUCKDB" << endl;
-  cout << "#include \"mlpack/methods/" + directoryName + "/" + functionName + "_main.cpp\"" << endl;
+  cout << "#include \"mlpack/methods/" + directoryName + "/" +
+    functionName + "_main.cpp\"" << endl;
   // NOTE: technically this is unnecessary, the _main.cpp file above should
   // include everything that it needs.
   cout << "#include \"mlpack_" << directoryName + ".hpp\"" << endl;
@@ -116,7 +118,8 @@ void PrintDuckDB(const string& bindingName,
   cout << "void " << tableFunctionName << "(ClientContext &context, "
        << "TableFunctionInput &data_p, DataChunk &output) {" << endl;
   cout << "  // documented in the duckdb mlpack extension examples" << endl;
-  cout << "  bool silent = get_setting<bool>(context, \"mlpack_silent\");" << endl;
+  cout << "  bool silent = get_setting<bool>(context, \"mlpack_silent\");"
+       << endl;
   cout << endl;
   cout << "  auto &resdata = const_cast<MlpackModelData &>"
        << "(data_p.bind_data->Cast<MlpackModelData>());" << endl;
@@ -133,9 +136,12 @@ void PrintDuckDB(const string& bindingName,
   cout << "  std::map<std::string, std::string> params = "
     "get_parameters(context, resdata.parameters);" << endl << endl;
 
-  cout << "  // Create an empty parameters object that we will fill..." << endl;
-  cout << "  mlpack::util::Params p(mlpack::IO::Parameters(\"" << bindingName << "\"));" << endl;
-  cout << "  // Create an empty timers object we'll pass to the binding." << endl;
+  cout << "  // Create an empty parameters object that we will fill..."
+       << endl;
+  cout << "  mlpack::util::Params p(mlpack::IO::Parameters(\""
+       << bindingName << "\"));" << endl;
+  cout << "  // Create an empty timers object we'll pass to the binding."
+       << endl;
   cout << "  mlpack::util::Timers t;" << endl;
   cout << endl;
 
@@ -184,7 +190,8 @@ void PrintDuckDB(const string& bindingName,
        << CamelNameToMethod(camelName) << endl;
 #endif
 
-  cout << "  resdata.data_returned = true; // mark that we have been called" << endl;
+  cout << "  resdata.data_returned = true; // mark that we have been called"
+       << endl;
   cout << "}" << endl;
 
   cout << endl;

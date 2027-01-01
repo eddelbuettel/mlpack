@@ -73,7 +73,8 @@ inline std::string PrintValue(const T& /* value */, bool /* quotes */)
  * Given a vector parameter type, print the corresponding value.
  */
 template<typename T>
-inline std::string PrintValue(const std::vector<T>& /* value */, bool /* quotes */)
+inline std::string PrintValue(const std::vector<T>& /* value */,
+                              bool /* quotes */)
 {
   return "";
 }
@@ -155,7 +156,7 @@ inline void GetOptions(
     const T& /* value */,
     Args... /* args */)
 {
-
+  // Nothing to do.
 }
 
 /**
@@ -212,7 +213,8 @@ inline std::string PrintDataset(const std::string& /* datasetName */)
 /**
  * Given the name of a binding, print its invocation.
  */
-inline std::string ProgramCall(util::Params& /* p */, const std::string& /* programName */)
+inline std::string ProgramCall(util::Params& /* p */,
+                               const std::string& /* programName */)
 {
   return "";
 }
@@ -299,7 +301,8 @@ std::string CallMethod(const std::string& /* bindingName */,
  * documentation when referencing that argument.
  */
 template<typename T>
-inline std::string ParamString(const std::string& /* paramName */, const T& /* value */)
+inline std::string ParamString(const std::string& /* paramName */,
+                               const T& /* value */)
 {
   return "";
 }

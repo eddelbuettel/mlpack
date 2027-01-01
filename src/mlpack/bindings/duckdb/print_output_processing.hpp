@@ -45,11 +45,13 @@ void PrintOutputProcessing(
     const std::enable_if_t<std::is_same_v<T, arma::Row<size_t>>>* = 0)
 {
   std::cout << "  // arma Row<size_t>: " << d.name << std::endl;
-  std::cout << "  " << d.cppType << " pred = p.Get<" << d.cppType << ">(\"" << d.name << "\");" << std::endl;
+  std::cout << "  " << d.cppType << " pred = p.Get<" << d.cppType
+            << ">(\"" << d.name << "\");" << std::endl;
   std::cout << "  idx_t n = pred.n_elem;" << std::endl;
   std::cout << "  output.SetChildCardinality(n);" << std::endl;
   std::cout << "  for (idx_t i = 0; i < n; i++) {" << std::endl;
-  std::cout << "    output.data[0].SetValue(i, (int32_t)pred[i]);" << std::endl;
+  std::cout << "    output.data[0].SetValue(i, (int32_t)pred[i]);"
+            << std::endl;
   std::cout << "  }" << std::endl;
 }
 
@@ -64,11 +66,13 @@ void PrintOutputProcessing(
         arma::Row<size_t>>>* = 0)
 {
   std::cout << "  // arma mat: " << d.name << std::endl;
-  std::cout << "  " << d.cppType << " prob = p.Get<" << d.cppType << ">(\"" << d.name << "\");" << std::endl;
+  std::cout << "  " << d.cppType << " prob = p.Get<" << d.cppType
+            << ">(\"" << d.name << "\");" << std::endl;
   std::cout << "  idx_t n = prob.n_cols;" << std::endl;
   std::cout << "  output.SetChildCardinality(n);" << std::endl;
   std::cout << "  for (idx_t i = 0; i < n; i++) {" << std::endl;
-  std::cout << "    output.data[0].SetValue(i, prob.col(i).max());" << std::endl;
+  std::cout << "    output.data[0].SetValue(i, prob.col(i).max());"
+            << std::endl;
   std::cout << "  }" << std::endl;
 }
 
@@ -81,8 +85,9 @@ void PrintOutputProcessing(
     const std::enable_if_t<std::is_same_v<T,
         std::tuple<DatasetInfo, arma::mat>>>* = 0)
 {
-  // TODO, maybe ?
-  // A little no-op code quietens the compiler. We do not have processing for this type.
+  // TODO maybe ?
+  // A little no-op code quietens the compiler.
+  // We do not have any processing for this type.
   if (d.required) {
     d.required = false;
   }
@@ -108,12 +113,13 @@ void PrintOutputProcessing(
    *
    */
   std::cout << "  // " << d.name << std::endl;
-  std::cout << "  auto model = p.Get<mlpack::" << d.cppType << "*>(\"" << d.name << "\");" << std::endl;
-  std::cout << "  std::string sermod = SerializeObject<mlpack::" << d.cppType << ">(*model);" << std::endl;
+  std::cout << "  auto model = p.Get<mlpack::" << d.cppType << "*>(\""
+            << d.name << "\");" << std::endl;
+  std::cout << "  std::string sermod = SerializeObject<mlpack::" << d.cppType
+            << ">(*model);" << std::endl;
   std::cout << "  output.SetChildCardinality(1);" << std::endl;
   std::cout << "  output.data[0].SetValue(0, \"model\");" << std::endl;
   std::cout << "  output.data[1].SetValue(0, sermod);" << std::endl;
-
 }
 
 /**

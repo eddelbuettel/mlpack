@@ -51,7 +51,8 @@ void PrintInputProcessing(
   std::cout << "  if (params.count(\"" << d.name << "\") > 0) {" << std::endl;
   std::cout << "     p.Get<" << d.cppType << ">(\"" << d.name << "\") = ";
 
-  // convert it or double from string, nothing for bool, error (for now) for others
+  // convert it or double from string, nothing for bool,
+  // error (for now) for others
   if (d.cppType == "int") std::cout << "std::stoi";
   else if (d.cppType == "double") std::cout << "std::stod";
   else if (d.cppType != "bool") std::logic_error("Not implemented");
@@ -64,7 +65,6 @@ void PrintInputProcessing(
   std::cout << ");" << std::endl;
   std::cout << "     p.SetPassed(\"" << d.name << "\");" << std::endl;
   std::cout << "  }"  << std::endl;
-
 }
 
 /**
@@ -80,14 +80,16 @@ void PrintInputProcessing(
   {
     std::cout << "  // Row<size_t>, required: " << d.name << std::endl;
     std::cout << "  // Dependent variable i.e. '" << d.name << "'" << std::endl;
-    std::cout << "  // double here because of macos arm64 linker for duckdb." << std::endl;
+    std::cout << "  // double here because of macos arm64 linker for duckdb."
+              << std::endl;
     std::cout << "  arma::Row<double> vecdbl = "
       "get_armadillo_row<double>(context, resdata.labels);" << std::endl;
     std::cout << "  arma::Row<size_t> vec = "
       "arma::conv_to<arma::Row<size_t>>::from(vecdbl);" << std::endl;
     std::cout << "  if (arma::min(vec) != 0)" << std::endl;
     std::cout << "    vec = vec - 1;" << std::endl;
-    std::cout << "  p.Get<arma::Row<size_t>>(\"" << d.name << "\") = vec;" << std::endl;
+    std::cout << "  p.Get<arma::Row<size_t>>(\"" << d.name << "\") = vec;"
+              << std::endl;
     std::cout << "  p.SetPassed(\"" << d.name << "\");" << std::endl;
     std::cout << std::endl;
   }
@@ -105,10 +107,13 @@ void PrintInputProcessing(
   if (d.required)   // just in case, there should not be a non-required case
   {
     std::cout << "  // rowvec, required: " << d.name << std::endl;
-    std::cout << "  // Dependent variable i.e. '" << d.name << "'" << std::endl;
+    std::cout << "  // Dependent variable i.e. '" << d.name << "'"
+              << std::endl;
     std::cout << "  arma::rowvec vec = "
-      "get_armadillo_row<double>(context, resdata.labels);" << std::endl;
-    std::cout << "  p.Get<arma::rowvec>(\"" << d.name << "\") = vec;" << std::endl;
+                 "get_armadillo_row<double>(context, resdata.labels);"
+              << std::endl;
+    std::cout << "  p.Get<arma::rowvec>(\"" << d.name << "\") = vec;"
+              << std::endl;
     std::cout << "  p.SetPassed(\"" << d.name << "\");" << std::endl;
     std::cout << std::endl;
   }
@@ -127,18 +132,23 @@ void PrintInputProcessing(
   if (d.required)   // just in case, there should not be a non-required case
   {
     std::cout << "  // matrix, required: " << d.name << std::endl;
-    std::cout << "  // Explanatory variables i.e. '" << d.name << "'" << std::endl;
+    std::cout << "  // Explanatory variables i.e. '" << d.name << "'"
+              << std::endl;
     std::cout << "  arma::mat dataset = ";
     if (d.noTranspose)
     {
-      std::cout << "get_armadillo_matrix<double>(context, resdata.features);" << std::endl;
+      std::cout << "get_armadillo_matrix<double>(context, resdata.features);"
+                << std::endl;
     }
     else
     {
-      std::cout << "get_armadillo_matrix_transposed<double>(context, resdata.features);" << std::endl;
+      std::cout <<
+        "get_armadillo_matrix_transposed<double>(context, resdata.features);"
+                << std::endl;
     }
     // Main data set: either 'training' to 'train' on, or 'test' to 'classify'
-    std::cout << "  p.Get<arma::mat>(\"" << d.name << "\") = dataset;" << std::endl;
+    std::cout << "  p.Get<arma::mat>(\"" << d.name << "\") = dataset;"
+              << std::endl;
     std::cout << "  p.SetPassed(\"" << d.name << "\");" << std::endl;
     std::cout << std::endl;
   }
@@ -162,9 +172,11 @@ void PrintInputProcessing(
       * categorical info given typeinfo.
       */
     std::cout << "  // matrix with info, required :" << d.name << std::endl;
-    std::cout << "  // Explanatory variables i.e. '" << d.name << "'" << std::endl;
+    std::cout << "  // Explanatory variables i.e. '" << d.name << "'"
+              << std::endl;
     std::cout << "  arma::mat m = "
-      "get_armadillo_matrix_transposed<double>(context, resdata.features);" << std::endl;
+      "get_armadillo_matrix_transposed<double>(context, resdata.features);"
+              << std::endl;
     std::cout << "  DatasetInfo d(m.n_rows);" << std::endl;
     std::cout << "  std::tuple<DatasetInfo, arma::mat> dm{d, m};" << std::endl;
     std::cout << "  p.Get<std::tuple<DatasetInfo, arma::mat>>(\"" << d.name <<
@@ -195,10 +207,14 @@ void PrintInputProcessing(
      *     p.SetPassed("_var_");
      */
     std::cout << "  // " << d.name << std::endl;
-    std::cout << "  std::string jsonmodel = retrieve_model(context, resdata.model);" << std::endl;
+    std::cout << "  std::string jsonmodel = retrieve_model(context, "
+                 "resdata.model);"
+              << std::endl;
     std::cout << "  mlpack::" << d.cppType << " model;" << std::endl;
-    std::cout << "  UnserializeObject<mlpack::" << d.cppType << ">(jsonmodel, model);" << std::endl;
-    std::cout << "  p.Get<mlpack::" << d.cppType << "*>(\"" << d.name << "\") = &model;" << std::endl;
+    std::cout << "  UnserializeObject<mlpack::" << d.cppType
+              << ">(jsonmodel, model);" << std::endl;
+    std::cout << "  p.Get<mlpack::" << d.cppType << "*>(\"" << d.name
+              << "\") = &model;" << std::endl;
     std::cout << "  p.SetPassed(\"" << d.name << "\");" << std::endl;
     std::cout << std::endl;
   }
