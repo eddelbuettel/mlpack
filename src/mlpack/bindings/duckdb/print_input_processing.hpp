@@ -94,13 +94,35 @@ void PrintInputProcessing(
 }
 
 /**
+ * Print input processing for a rowvec (i.e. ROW) column type.
+ */
+template<typename T>
+void PrintInputProcessing(
+    util::ParamData& d,
+    const std::enable_if_t<arma::is_arma_type<T>::value>* = 0,
+    const std::enable_if_t<std::is_same_v<T, arma::rowvec>>* = 0)
+{
+  if (d.required)   // just in case, there should not be a non-required case
+  {
+    std::cout << "  // rowvec, required: " << d.name << std::endl;
+    std::cout << "  // Dependent variable i.e. '" << d.name << "'" << std::endl;
+    std::cout << "  arma::rowvec vec = "
+      "get_armadillo_row<double>(context, resdata.labels);" << std::endl;
+    std::cout << "  p.Get<arma::rowvec>(\"" << d.name << "\") = vec;" << std::endl;
+    std::cout << "  p.SetPassed(\"" << d.name << "\");" << std::endl;
+    std::cout << std::endl;
+  }
+}
+
+/**
  * Print input processing for a matrix type.
  */
 template<typename T>
 void PrintInputProcessing(
     util::ParamData& d,
     const std::enable_if_t<arma::is_arma_type<T>::value>* = 0,
-    const std::enable_if_t<!std::is_same_v<T, arma::Row<size_t>>>* = 0)
+    const std::enable_if_t<!std::is_same_v<T, arma::Row<size_t>>>* = 0,
+    const std::enable_if_t<!std::is_same_v<T, arma::rowvec>>* = 0)
 {
   if (d.required)   // just in case, there should not be a non-required case
   {

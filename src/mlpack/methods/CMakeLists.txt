@@ -119,6 +119,8 @@ add_go_binding(linear_regression linear_regression)
 add_r_binding(linear_regression linear_regression "include")
 add_r_binding(linear_regression linear_regression_train "skip")
 add_r_binding(linear_regression linear_regression_predict "skip")
+add_duckdb_binding(linear_regression linear_regression_train)
+add_duckdb_binding(linear_regression linear_regression_predict)
 add_markdown_docs(linear_regression linear_regression "cli;python;julia;go;r"
     "python;r;julia")
 #

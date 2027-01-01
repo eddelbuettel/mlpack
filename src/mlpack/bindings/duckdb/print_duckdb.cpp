@@ -148,9 +148,10 @@ void PrintDuckDB(const string& bindingName,
   {
     ParamData& d = parameters.at(paramName);
     if (!d.required
-        && d.name == "labels"
+        && (d.name == "labels" || d.name == "training_responses")
         && (functionName == "adaboost_train" ||
             functionName == "decision_tree_train" ||
+            functionName == "linear_regression_train" ||
             functionName == "linear_svm_train" ||
             functionName == "nbc_train"))
     {
