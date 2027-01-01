@@ -231,6 +231,9 @@ add_r_binding(softmax_regression softmax_regression "include")
 add_r_binding(softmax_regression softmax_regression_train "skip")
 add_r_binding(softmax_regression softmax_regression_classify "skip")
 add_r_binding(softmax_regression softmax_regression_probabilities "skip")
+add_duckdb_binding(softmax_regression softmax_regression_train)
+add_duckdb_binding(softmax_regression softmax_regression_classify)
+add_duckdb_binding(softmax_regression softmax_regression_probabilities)
 add_markdown_docs(softmax_regression softmax_regression "cli;python;julia;go;r"
     "python;r;julia")
 #
