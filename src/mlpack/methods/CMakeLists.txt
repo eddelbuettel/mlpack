@@ -110,6 +110,8 @@ add_go_binding(lars lars)
 add_r_binding(lars lars "include")
 add_r_binding(lars lars_train "skip")
 add_r_binding(lars lars_predict "skip")
+add_duckdb_binding(lars lars_train)
+add_duckdb_binding(lars lars_predict)
 add_markdown_docs(lars lars "cli;python;julia;go;r" "python;r;julia")
 #
 add_category(linear_regression "Regression")

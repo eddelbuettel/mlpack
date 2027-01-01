@@ -128,8 +128,15 @@ void PrintInputProcessing(
   {
     std::cout << "  // matrix, required: " << d.name << std::endl;
     std::cout << "  // Explanatory variables i.e. '" << d.name << "'" << std::endl;
-    std::cout << "  arma::mat dataset = "
-      "get_armadillo_matrix_transposed<double>(context, resdata.features);" << std::endl;
+    std::cout << "  arma::mat dataset = ";
+    if (d.noTranspose)
+    {
+      std::cout << "get_armadillo_matrix<double>(context, resdata.features);" << std::endl;
+    }
+    else
+    {
+      std::cout << "get_armadillo_matrix_transposed<double>(context, resdata.features);" << std::endl;
+    }
     // Main data set: either 'training' to 'train' on, or 'test' to 'classify'
     std::cout << "  p.Get<arma::mat>(\"" << d.name << "\") = dataset;" << std::endl;
     std::cout << "  p.SetPassed(\"" << d.name << "\");" << std::endl;
