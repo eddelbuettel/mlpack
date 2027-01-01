@@ -7,6 +7,8 @@
 
 namespace duckdb {
 
-void MlpackBinding${PROGRAM_NAME_CAMEL}TableFunction(ClientContext &context, TableFunctionInput &data_p, DataChunk &output);
+void MlpackBinding${PROGRAM_NAME_CAMEL}TableFunction(ClientContext &context,
+                                                     TableFunctionInput &data_p,
+                                                     DataChunk &output);
 
 } // namespace duckdb
